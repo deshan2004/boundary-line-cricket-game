@@ -1,63 +1,85 @@
-# 3D Third-Person Adventure Game (Unity 6 / URP)
+# Velocity 3D - Mobile Car Racing Game (Unity 6 / URP)
 
-A professional third-person 3D adventure foundation built for **Unity 6 (6000.x)** with the **Universal Render Pipeline (URP)**.
-
----
-
-## 🎮 Controls
-
-| Action | Keyboard / Mouse | Gamepad |
-|---|---|---|
-| **Move** | `W`, `A`, `S`, `D` / Arrow Keys | Left Analog Stick |
-| **Sprint** | `Left Shift` / `Right Shift` | Left Stick Click (`L3`) |
-| **Jump** | `Space` | South Button (`A` / `Cross`) |
-| **Orbit Camera** | Mouse Movement | Right Analog Stick |
-| **Toggle Cursor** | `Escape` | - |
-| **Quick Respawn** | `R` | - |
+A professional 3D mobile car racing project built for **Unity 6 (6000.x)** and the **Universal Render Pipeline (URP)**, optimized specifically for **Android mobile devices**.
 
 ---
 
-## 🏛️ Project Architecture & Systems
+## 📱 Mobile Architecture & Optimization Settings
 
-### 1. Player Movement & Physics (`PlayerController.cs`)
-- **CharacterController-based Motion**: Uses Unity's `CharacterController` for crisp, responsive motion without physics-engine jitter or unwanted wall friction.
-- **Camera-Relative Direction**: Automatically projects input vectors onto the horizontal plane of the camera forward/right vectors so movement always matches player intent.
-- **Visual Smoothing**: Smooths model yaw rotation towards movement heading using `Mathf.SmoothDampAngle`.
-- **Platforming Game Feel**:
-  - **Coyote Time (`0.15s`)**: Allows jumping briefly after running off edges or stairs.
-  - **Jump Buffering (`0.15s`)**: Queues jump commands pressed just before landing.
-  - **Physics Formula**: Vertical impulse calculated via $v = \sqrt{2 \cdot g \cdot h}$ for exact jump height.
-  - **Grounding Stick Force**: Applies negative stick force on slopes to prevent unwanted bouncing down inclines.
+### 1. Android Player Configuration (`ProjectSettings/PlayerSettings.asset`)
+- **Orientation**: Locked to **Landscape** (`LandscapeLeft` & `LandscapeRight` auto-rotation allowed; Portrait orientations disabled).
+- **Color Space**: **Linear** for realistic rendering and PBR lighting.
+- **Target Frame Rate**: Locked to **60 FPS** (`Application.targetFrameRate = 60`).
+- **Sleep Policy**: Screen dimming disabled during active gameplay (`Screen.sleepTimeout = SleepTimeout.NeverSleep`).
+- **Graphics APIs**: **Vulkan** (Primary) with **OpenGLES3** fallback.
+- **Architecture**: **ARM64** + **ARMv7** (`targetArchitectures: 3`).
+- **Scripting Backend**: **IL2CPP** with incremental garbage collection enabled.
+- **Minimum SDK**: **Android 8.0 (API Level 26)**; Target SDK: **Android 14 (API Level 34)**.
 
-### 2. Modular Input System (`PlayerInputHandler.cs` & `IPlayerInput.cs`)
-- **Decoupled Architecture**: `PlayerController` depends on the `IPlayerInput` interface, enabling easy swapping between input schemes, AI agents, or automated test harnesses.
-- **Dual Support**: Seamlessly executes with Unity's new **Input System** package while offering zero-error fallback to the Legacy Input Manager.
+### 2. Mobile-Friendly Quality Settings (`ProjectSettings/QualitySettings.asset`)
+- **Tiers**:
+  - `Mobile Performance` (Budget Android devices)
+  - `Mobile Balanced (Default)` (Mainstream Android devices)
+  - `Mobile High` (Flagship Snapdragon / Dimensity devices)
+- **Shadows**: Single main directional light, 2 cascades with distance clamped to 45 meters (preserves mobile vertex fill-rate while giving crisp shadows ahead on the track).
+- **Anti-Aliasing**: Hardware MSAA 2x (efficiently resolved on mobile tile-based GPUs like Adreno & Mali).
 
-### 3. Smooth Third-Person Orbit Camera (`ThirdPersonCameraController.cs`)
-- **Pivot Follow Damping**: Dampens camera pivot tracking using `Vector3.SmoothDamp`.
-- **Occlusion & Collision Handling**: Uses `Physics.SphereCast` to detect environmental geometry (pillars, cliffs, walls) between the pivot and camera, smoothly pushing the camera forward to avoid clipping inside objects and recovering cleanly when clear.
-- **Pitch Clamping**: Enforces vertical look bounds ($-30^\circ$ to $+65^\circ$).
-
-### 4. Procedural 3D Adventure Environment (`EnvironmentBuilder.cs`)
-- **Central Courtyard**: Cobblestone ground with low stone boundaries.
-- **Ancient Ruins & Multi-Tier Terraces**: Heights from $2.0\text{m}$ to $7.5\text{m}$ with staircases for platforming progression.
-- **Stepping Stone Pillars**: Elevated jumping pillars and floating islands.
-- **Colonnades & Arches**: Classic temple architecture for visual scale and camera collision testing.
-- **Mystical Crystal Shrines**: Glowing crystal obelisks featuring URP Lit emission materials and localized point lights.
-
-### 5. Adventure Atmosphere & Lighting (`DayNightLighting.cs`)
-- **Directional Sunlight**: Warm golden lighting with soft shadows, custom shadow bias, and normal bias.
-- **Trilight Ambient**: Realistic outdoor gradient (Sky, Horizon, Ground).
-- **Atmospheric Distance Fog**: Exponential squared distance fog to create depth.
+### 3. Decoupled Mobile Racing Input (`MobileRacingInput.cs`)
+- Implements `IRacingInput`:
+  - `float Steering` ($-1.0$ to $+1.0$)
+  - `float Throttle` ($0.0$ to $1.0$)
+  - `float Brake` ($0.0$ to $1.0$)
+  - `bool Handbrake` (Drift)
+  - `bool Nitro` (Boost)
+  - `bool Respawn` (Track reset)
+- **Multi-Input Support**:
+  - Touch Screen UI buttons & virtual steering
+  - Device Tilt / Gyroscope accelerometer steering
+  - Modern Gamepad analog triggers and sticks
+  - Keyboard fallback for editor testing (`A/D` or Arrows for steering, `W` gas, `S` brake, `Space` handbrake, `Shift` nitro, `R` respawn)
 
 ---
 
-## 🚀 How to Open in Unity
+## 📁 Project Directory Structure
 
-1. Launch **Unity Hub**.
-2. Click **Add** -> **Add project from disk**.
-3. Select this folder (`/Users/deshansiriwardhana/Documents/game`).
-4. Open with **Unity 6 (6000.0.x)**. Unity will import packages from `Packages/manifest.json`.
-5. Open the main scene located at:
-   `Assets/_Project/Scenes/MainAdventureScene.unity`
-6. Press **Play** ▶️ to test movement, jumping, and camera controls!
+```
+Assets/
+  _Project/
+    Art/               # Textures, UI sprites, and decals
+    Audio/             # Engine sounds, tire skids, crash FX, music
+    Materials/         # URP Lit asphalt, curbs, vehicle paint, glass
+    Models/            # 3D car chassis, wheels, track segments
+    Prefabs/           # Vehicles, track barriers, checkpoints, HUD
+    Scenes/
+      MainMenu.unity   # Landscape vehicle showroom & race selection
+      Racing.unity     # Race track with starting grid, asphalt & lighting
+    Scripts/
+      Core/            # MobileQualityManager, MobileLightingConfig
+      Input/           # IRacingInput, MobileRacingInput
+      UI/              # SceneNavigation
+      Vehicle/         # (Ready for upcoming Vehicle Controller & Physics)
+      Track/           # (Ready for upcoming Waypoints, Laps & Checkpoints)
+    UI/                # UI Toolkit & Canvas prefabs
+    Settings/
+      Input/           # MobileRacingInputActions.inputactions
+      URP/             # Universal Render Pipeline Mobile profiles
+```
+
+---
+
+## 🚦 Scenes & Build Hierarchy
+
+1. **`MainMenu`** (`Assets/_Project/Scenes/MainMenu.unity` - Index 0):
+   - Landscape mobile viewport with vehicle showroom pedestal and lighting.
+   - UI navigation to launch into the race.
+2. **`Racing`** (`Assets/_Project/Scenes/Racing.unity` - Index 1):
+   - Asphalt racetrack segment, starting grid, vehicle chassis placeholder with physics, chase camera, and mobile lighting.
+
+---
+
+## 🛠️ Next Steps
+
+When ready, the following gameplay systems will be integrated:
+1. **Vehicle Physics**: Custom arcade/sim-arcade car physics (WheelColliders / Raycast suspension, drift slip curves, engine torque, gear ratios).
+2. **On-Screen Mobile HUD**: Touch pedal controls, mini-map, speedometer, and lap timer.
+3. **Track & Waypoint System**: Checkpoint gating, wrong-way detection, and lap counter.
