@@ -1,4 +1,4 @@
-# 📖 Boundary Live — Technical & Gameplay Documentation
+# 📖 Boundary Line Cricket Game — Technical & Gameplay Documentation
 
 ## 1. Project Structure
 

@@ -1,4 +1,4 @@
-# 🏏 Boundary Live — 3D International Cricket (Unity 6 URP)
+# 🏏 Boundary Line Cricket Game — 3D International Cricket (Unity 6 URP)
 
 A broadcast-style 3D Cricket game built in **Unity 6 (`6000.6.10f1` URP)** featuring realistic batting & bowling physics, 11v11 AI fielding, 3rd Umpire DRS reviews, dynamic Day/Night floodlights, and a sleek **Boundary Live** broadcast HUD.
 
@@ -65,7 +65,7 @@ A broadcast-style 3D Cricket game built in **Unity 6 (`6000.6.10f1` URP)** featu
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/deshan2004/boundary-live-cricket.git
+   git clone https://github.com/deshan2004/boundary-line-cricket-game.git
    ```
 2. Open the project folder in **Unity Hub** using **Unity `6000.6.10f1`**.
 3. Open `Assets/_Project/Scenes/MainMenu.unity` (or `Assets/_Project/Scenes/CricketMatch.unity`) and press **Play**.
