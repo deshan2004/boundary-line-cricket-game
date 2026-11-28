@@ -5,10 +5,11 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - m_Enabled: 1
-    m_Path: Assets/_Project/Scenes/MainMenu.unity
-    m_Guid: 20000000000000000000000000000001
-  - m_Enabled: 1
-    m_Path: Assets/_Project/Scenes/Racing.unity
-    m_Guid: 20000000000000000000000000000002
-  m_configObjects: {}
+  - enabled: 1
+    path: Assets/_Project/Scenes/MainMenu.unity
+    guid: 20000000000000000000000000000001
+  - enabled: 1
+    path: Assets/_Project/Scenes/CricketMatch.unity
+    guid: 70000000000000000000000000000020
+  m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

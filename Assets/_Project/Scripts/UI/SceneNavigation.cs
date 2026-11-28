@@ -4,24 +4,33 @@ using UnityEngine.SceneManagement;
 namespace MobileRacing.UI
 {
     /// <summary>
-    /// Lightweight UI navigation manager for mobile menus and scene transitions.
+    /// Comprehensive UI navigation manager for RealDrive Racing 3D.
+    /// Handles transitions across MainMenu, Garage, Racing, CircuitRace, StreetRace, and OpenWorld.
     /// </summary>
     public class SceneNavigation : MonoBehaviour
     {
         public const string SceneMainMenu = "MainMenu";
-        public const string SceneRacing = "Racing";
+        public const string SceneCricketMatch = "CricketMatch";
 
-        public void LoadRacingScene()
+        public void LoadMainMenuScene() => LoadSceneByName(SceneMainMenu);
+        public void LoadCricketMatchScene() => LoadSceneByName(SceneCricketMatch);
+
+        public static void LoadScene(string sceneName)
         {
-            Debug.Log("<color=green>[SceneNavigation]</color> Loading Racing scene...");
-            SceneManager.LoadScene(SceneRacing);
+            Debug.Log($"<color=green>[SceneNavigation]</color> Transitioning to scene: {sceneName}");
+            try
+            {
+                SceneManager.LoadScene(sceneName);
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning($"[SceneNavigation] LoadScene by name '{sceneName}' exception: {ex.Message}. Trying with path...");
+                string path = $"Assets/_Project/Scenes/{sceneName}.unity";
+                SceneManager.LoadScene(path);
+            }
         }
 
-        public void LoadMainMenuScene()
-        {
-            Debug.Log("<color=green>[SceneNavigation]</color> Loading MainMenu scene...");
-            SceneManager.LoadScene(SceneMainMenu);
-        }
+        private void LoadSceneByName(string sceneName) => LoadScene(sceneName);
 
         public void QuitGame()
         {

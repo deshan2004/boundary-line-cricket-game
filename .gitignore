@@ -61,3 +61,6 @@ ehthumbs.db
 .vscode/
 *.swp
 *.swo
+*.slnx
+.local/
+ProjectSettings/_backup_pre_step1_2/

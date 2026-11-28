@@ -4,7 +4,7 @@
 PlayerSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 26
-  productName: Mobile Racing 3D
+  productName: RealDrive Racing 3D
   companyName: StudioVelocity
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
@@ -34,5 +34,8 @@ PlayerSettings:
   graphicsAPIs:
   - Vulkan
   - OpenGLES3
+  iPhoneGraphicsAPIs:
+  - Metal
+  iOSMinOSVersion: 14.0
   scriptingBackend: 1
   gcIncremental: 1
